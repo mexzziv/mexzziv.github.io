@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iván Márquez · Desarrollador Full-Stack</title>
+<meta name="description" content="Iván Márquez: ingeniero en sistemas y desarrollador full-stack. Plataformas SaaS, puntos de venta, facturación CFDI, analítica y trading algorítmico.">
+<meta property="og:title" content="Iván Márquez · Desarrollador Full-Stack">
+<meta property="og:description" content="Plataformas SaaS, puntos de venta, analítica y trading algorítmico. PHP/Laravel, Python, Ruby, TypeScript, Docker.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/8380391?v=4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23f2b33d' text-anchor='middle'>iM</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0f0e; --bg2:#171715; --line:#2a2925; --ink:#ecebe6; --mute:#9a978d; --dim:#6b6960;
+    --amber:#f2b33d; --green:#7fc28a;
+    --serif:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(15,15,14,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font:500 14px var(--mono);text-decoration:none;color:var(--amber)}
+  .logo span{color:var(--mute)}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{font:14px var(--mono);color:var(--mute);text-decoration:none}
+  nav ul a:hover{color:var(--ink)}
+
+  header{padding:110px 0 90px;border-bottom:1px solid var(--line)}
+  .hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+  .tag{font:13px var(--mono);color:var(--green);margin-bottom:22px}
+  .tag::before{content:"● ";animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  h1{font:400 clamp(42px,6.4vw,76px)/1.04 var(--serif);letter-spacing:-.02em}
+  h1 em{font-style:normal;color:var(--amber)}
+  .lead{max-width:600px;margin-top:26px;font-size:19px;color:var(--mute)}
+  .cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+  .btn{font:500 14px var(--mono);padding:12px 20px;border:1px solid var(--line);border-radius:4px;text-decoration:none;transition:.15s}
+  .btn.primary{background:var(--amber);color:#111;border-color:var(--amber)}
+  .btn:hover{transform:translateY(-1px);border-color:var(--amber)}
+  .avatar{width:210px;height:210px;border-radius:50%;border:1px solid var(--line);filter:grayscale(.35) contrast(1.05);object-fit:cover}
+
+  section{padding:90px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:46px}
+  .num{font:13px var(--mono);color:var(--amber)}
+  h2{font:400 36px/1.1 var(--serif);letter-spacing:-.01em}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .stat{padding:26px 24px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font:400 40px var(--serif);color:var(--amber)}
+  .stat span{font-size:14px;color:var(--mute)}
+
+  .project{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line)}
+  .project:first-of-type{border-top:0;padding-top:0}
+  .project .meta{font:13px var(--mono);color:var(--dim)}
+  .project .meta .kind{display:inline-block;color:var(--amber);margin-bottom:10px}
+  .project h3{font:600 26px/1.2 var(--serif);margin-bottom:14px}
+  .project p{color:var(--mute);margin-bottom:16px}
+  .project ul{list-style:none;display:grid;gap:7px;margin-bottom:20px}
+  .project li{padding-left:20px;position:relative;font-size:15px}
+  .project li::before{content:"→";position:absolute;left:0;color:var(--amber);font-family:var(--mono)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:12px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+  .private{font:12px var(--mono);color:var(--dim);margin-top:10px}
+
+  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .stack div{background:var(--bg);padding:24px}
+  .stack h4{font:500 13px var(--mono);color:var(--amber);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
+  .stack p{font-size:15px;color:var(--mute);line-height:1.9}
+
+  .timeline{list-style:none}
+  .timeline li{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:22px 0;border-top:1px solid var(--line)}
+  .timeline li:first-child{border-top:0}
+  .timeline time{font:14px var(--mono);color:var(--amber)}
+  .timeline h4{font-weight:600;margin-bottom:4px}
+  .timeline p{color:var(--mute);font-size:15px}
+
+  .repos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .repo{display:block;padding:22px;border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:.15s;background:var(--bg2)}
+  .repo:hover{border-color:var(--amber)}
+  .repo b{font:500 15px var(--mono)}
+  .repo p{color:var(--mute);font-size:14px;margin:8px 0 12px}
+  .repo small{font:12px var(--mono);color:var(--dim)}
+
+  .contact{text-align:center;padding:110px 0;border-bottom:0}
+  .contact h2{font-size:clamp(34px,5vw,56px);margin-bottom:18px}
+  .contact p{color:var(--mute);margin-bottom:34px}
+  .contact .cta{justify-content:center}
+  footer{padding:30px 0;font:13px var(--mono);color:var(--dim);border-top:1px solid var(--line)}
+
+  @media (max-width:820px){
+    nav ul{display:none}
+    .hero{grid-template-columns:1fr}
+    .avatar{width:120px;height:120px;order:-1}
+    header{padding:70px 0 60px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .project{grid-template-columns:1fr;gap:16px}
+    .stack{grid-template-columns:1fr 1fr}
+    .timeline li{grid-template-columns:1fr;gap:6px}
+    .repos{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">~/mexzziv<span>$</span></a>
+    <ul>
+      <li><a href="#proyectos">proyectos</a></li>
+      <li><a href="#stack">stack</a></li>
+      <li><a href="#trayectoria">trayectoria</a></li>
+      <li><a href="#contacto">contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <p class="tag">Disponible para proyectos y colaboraciones</p>
+      <h1>Iván Márquez.<br>Construyo software que <em>opera negocios reales.</em></h1>
+      <p class="lead">Ingeniero en Sistemas Computacionales y desarrollador full-stack en México. Desde 2015 hago plataformas SaaS, puntos de venta, facturación electrónica, analítica y sistemas de trading automatizado: desde el diseño de la arquitectura hasta la operación en producción.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://github.com/mexzziv" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/8380391?v=4" alt="Foto de Iván Márquez">
+  </div>
+</header>
+
+<section style="padding:56px 0">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>10+</b><span>años programando</span></div>
+      <div class="stat"><b>1,100+</b><span>commits en la plataforma POS en 2026</span></div>
+      <div class="stat"><b>4</b><span>servicios en una sola plataforma SaaS</span></div>
+      <div class="stat"><b>40+</b><span>repositorios en GitHub</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">01</span><h2>Proyectos destacados</h2></div>
+
+    <article class="project">
+      <div class="meta">
+        <span class="kind">SaaS · 2026</span><br>
+        Full-stack, arquitectura,<br>DevOps y QA
+      </div>
+      <div>
+        <h3>Plataforma POS multi-tenant</h3>
+        <p>Sistema de punto de venta en la nube para comercios y restaurantes en México. Cada empresa opera aislada, con su propio inventario, sucursales, usuarios y facturación.</p>
+        <ul>
+          <li>Backend en Laravel con PostgreSQL y Redis, app móvil en React Native/Expo, panel de superadmin en Next.js y microservicio de analítica e IA en FastAPI</li>
+          <li>Facturación electrónica CFDI, pasarelas de pago, modo offline con sincronización automática, módulo de restaurante con KDS y comercio por WhatsApp</li>
+          <li>Pronósticos de ventas, detección de anomalías, segmentación RFM y un chatbot que responde según el rol del usuario</li>
+          <li>Detecté y corregí una condición de carrera en las órdenes: con 30 terminales concurrentes solo el 37% de las ventas se completaba; después del arreglo, 100% con 50 terminales (pruebas de carga con k6)</li>
+          <li>Suites de PHPUnit, Jest, pytest y E2E; CI con runners self-hosted, Sentry, pentest interno con 10 hallazgos corregidos y documentación PCI-DSS y LFPDPPP</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Laravel</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">React Native</span><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+        </div>
+        <p class="private">// repositorio privado · demo disponible bajo solicitud</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <span class="kind">Fintech · 2026</span><br>
+        Autor principal
+      </div>
+      <div>
+        <h3>Bot de trading algorítmico</h3>
+        <p>Sistema de trading automatizado para mercados de predicción (Polymarket), diseñado para que una misma estrategia pueda probarse con datos históricos, simularse en vivo y operar con dinero real sin cambiar su lógica.</p>
+        <ul>
+          <li>Arquitectura hexagonal (puertos y adaptadores): la estrategia y el control de riesgo no dependen del exchange</li>
+          <li>Modos backtest, paper y live sobre el mismo dominio; solo cambia el adaptador de ejecución</li>
+          <li>Ingesta de precios en tiempo real por WebSocket desde varias fuentes, con watchdogs y reconexión automática</li>
+          <li>Clúster de workers de investigación, almacén de eventos y dashboard de monitoreo; optimización de parámetros con algoritmos genéticos</li>
+          <li>Diagnóstico de rendimiento en producción con py-spy (contención del GIL) y caché de estadísticas que llevó un endpoint de ~5 s a ~1 ms</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">asyncio</span><span class="chip">WebSockets</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">pytest</span><span class="chip">ruff · mypy</span>
+        </div>
+        <p class="private">// repositorio privado</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <span class="kind">SaaS · 2022</span><br>
+        Desarrollo full-stack
+      </div>
+      <div>
+        <h3>Tienda Fácil</h3>
+        <p>Punto de venta en la nube hecho con Ruby on Rails, con su API para clientes móviles. Es el antecesor directo de la plataforma POS actual.</p>
+        <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">REST API</span><span class="chip">PostgreSQL</span></div>
+        <p class="private">// repositorio privado</p>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="meta">
+        <span class="kind">Software a la medida · 2015–2016</span><br>
+        Desarrollo y capacitación
+      </div>
+      <div>
+        <h3>Plataformas institucionales</h3>
+        <p>Plataforma de control de pacientes, expedientes, citas y estadísticas para psicólogos (CAPA Atlacomulco), y plataforma educativa de control escolar, calificaciones y horarios para la EPO 57. Incluyó capacitar a los usuarios finales.</p>
+        <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">JavaScript</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">02</span><h2>Stack</h2></div>
+    <div class="stack">
+      <div><h4>Backend</h4><p>PHP · Laravel<br>Ruby on Rails<br>Python · FastAPI<br>Node.js · CakePHP</p></div>
+      <div><h4>Frontend y móvil</h4><p>TypeScript<br>React Native · Expo<br>Next.js · Tailwind<br>HTML · CSS</p></div>
+      <div><h4>Datos</h4><p>PostgreSQL · MySQL<br>Redis · SQLite<br>Event sourcing<br>Pronósticos y anomalías</p></div>
+      <div><h4>Infra y calidad</h4><p>Docker · Compose<br>GitHub Actions<br>Linux (Arch)<br>PHPUnit · pytest · k6</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="sec-head"><span class="num">03</span><h2>Trayectoria</h2></div>
+    <ol class="timeline">
+      <li><time>2026</time><div><h4>Plataforma POS SaaS y trading algorítmico</h4><p>Arquitectura multi-tenant, salida a mercado, seguridad y pruebas; sistemas de trading en tiempo real con Python.</p></div></li>
+      <li><time>2022 – 2025</time><div><h4>SaaS y APIs para clientes</h4><p>Tienda Fácil (POS en Rails), APIs en Rails y PHP, y proyectos en Laravel, CakePHP y Orchid desplegados con Docker.</p></div></li>
+      <li><time>2019</time><div><h4>Hackathon BBVA</h4><p>Desarrollo de smart contracts. También tiendas en línea con Rails y proyectos de desarrollo web.</p></div></li>
+      <li><time>2016 – 2017</time><div><h4>Encargado de sistemas</h4><p>Redes y equipos de varias sucursales, administración y migración del sistema de ventas, y capacitación del personal.</p></div></li>
+      <li><time>2015 – 2016</time><div><h4>Plataformas a la medida</h4><p>CAPA Atlacomulco (expedientes clínicos) y EPO 57 (control escolar, como servicio social).</p></div></li>
+      <li><time>2011 – 2014</time><div><h4>Ingeniería en Sistemas Computacionales</h4><p>Instituto Universitario del Estado de México.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="num">04</span><h2>Código abierto</h2></div>
+    <div class="repos">
+      <a class="repo" href="https://github.com/mexzziv/SpaceInvaders" target="_blank" rel="noopener"><b>SpaceInvaders</b><p>Juego con Pygame, hecho para aprender Python.</p><small>Python</small></a>
+      <a class="repo" href="https://github.com/mexzziv/cf-tecnico" target="_blank" rel="noopener"><b>cf-tecnico</b><p>Prueba técnica resuelta en Ruby.</p><small>Ruby</small></a>
+      <a class="repo" href="https://github.com/mexzziv/pet" target="_blank" rel="noopener"><b>pet</b><p>API REST para gestión de mascotas.</p><small>PHP</small></a>
+      <a class="repo" href="https://github.com/mexzziv/red" target="_blank" rel="noopener"><b>red</b><p>Red social construida con Ruby on Rails.</p><small>Ruby</small></a>
+      <a class="repo" href="https://github.com/mexzziv/dotfiles" target="_blank" rel="noopener"><b>dotfiles</b><p>Mi configuración de entorno de desarrollo.</p><small>Shell</small></a>
+      <a class="repo" href="https://github.com/mexzziv?tab=repositories" target="_blank" rel="noopener"><b>Todos los repos →</b><p>Ver el resto de mis repositorios públicos en GitHub.</p><small>github.com/mexzziv</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2>¿Tienes un proyecto en mente?</h2>
+    <p>Estoy abierto a colaboraciones, proyectos freelance y oportunidades full-time.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/mexzziv" target="_blank" rel="noopener">Escríbeme en GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Iván Márquez · hecho a mano, sin frameworks</div>
+</footer>
+
+</body>
+</html>
