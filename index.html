@@ -3,315 +3,669 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iván Márquez · Desarrollador Full-Stack</title>
-<meta name="description" content="Iván Márquez: ingeniero en sistemas y desarrollador full-stack. Plataformas SaaS, puntos de venta, facturación CFDI, analítica y trading algorítmico.">
-<meta property="og:title" content="Iván Márquez · Desarrollador Full-Stack">
-<meta property="og:description" content="Plataformas SaaS, puntos de venta, analítica y trading algorítmico. PHP/Laravel, Python, Ruby, TypeScript, Docker.">
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/8380391?v=4">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111'/><text x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23f2b33d' text-anchor='middle'>iM</text></svg>">
+<title>Iván Márquez · Full Stack y Back-End PHP (Laravel)</title>
+<meta name="description" content="Portafolio de Iván Márquez: e-commerce con picos de 1,200 pedidos al día, una plataforma POS SaaS multi-tenant, documentales 3D generados desde un guion y trading algorítmico.">
+<meta property="og:title" content="Iván Márquez · Full Stack y Back-End PHP (Laravel)">
+<meta property="og:description" content="E-commerce, POS SaaS multi-tenant, documentales 3D con IA y trading algorítmico.">
+<meta property="og:image" content="https://mexzziv.github.io/assets/bermudas_15.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -4 64 72'><polygon points='0,0 30,15 0,30 -30,15' fill='%237AA7FF'/><polygon points='-30,15 0,30 0,64 -30,49' fill='%234F8CFF'/><polygon points='30,15 0,30 0,64 30,49' fill='%232F5FC4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0f0f0e; --bg2:#171715; --line:#2a2925; --ink:#ecebe6; --mute:#9a978d; --dim:#6b6960;
-    --amber:#f2b33d; --green:#7fc28a;
-    --serif:"Fraunces",Georgia,serif; --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+:root{
+  --bg:#0B0D10;--s1:#11151B;--s2:#171C24;--line:#232A33;--ink:#E8EDF2;--mute:#9AA5B1;--dim:#66717D;
+  --blue:#4F8CFF;--orange:#FF8A3D;--green:#3FD07A;
+  --disp:"Space Grotesk",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(79,140,255,.16),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(255,138,61,.08),transparent 60%),
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;
+  mask-image:linear-gradient(#000 0,rgba(0,0,0,.25) 700px,transparent 1400px);opacity:.55}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+.k{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 
-  nav{position:sticky;top:0;z-index:10;background:rgba(15,15,14,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .logo{font:500 14px var(--mono);text-decoration:none;color:var(--amber)}
-  .logo span{color:var(--mute)}
-  nav ul{display:flex;gap:26px;list-style:none}
-  nav ul a{font:14px var(--mono);color:var(--mute);text-decoration:none}
-  nav ul a:hover{color:var(--ink)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(11,13,16,.72);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--mono)}
+.brand svg{width:20px}
+.links{display:flex;gap:28px;align-items:center}
+.links a{font-size:14px;color:var(--mute);transition:color .15s}
+.links a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);padding:7px 12px;border:1px solid rgba(63,208,122,.35);border-radius:999px;color:var(--green);background:rgba(63,208,122,.07)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,208,122,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(63,208,122,0)}100%{box-shadow:0 0 0 0 rgba(63,208,122,0)}}
 
-  header{padding:110px 0 90px;border-bottom:1px solid var(--line)}
-  .hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
-  .tag{font:13px var(--mono);color:var(--green);margin-bottom:22px}
-  .tag::before{content:"● ";animation:pulse 2s infinite}
-  @keyframes pulse{50%{opacity:.3}}
-  h1{font:400 clamp(42px,6.4vw,76px)/1.04 var(--serif);letter-spacing:-.02em}
-  h1 em{font-style:normal;color:var(--amber)}
-  .lead{max-width:600px;margin-top:26px;font-size:19px;color:var(--mute)}
-  .cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
-  .btn{font:500 14px var(--mono);padding:12px 20px;border:1px solid var(--line);border-radius:4px;text-decoration:none;transition:.15s}
-  .btn.primary{background:var(--amber);color:#111;border-color:var(--amber)}
-  .btn:hover{transform:translateY(-1px);border-color:var(--amber)}
-  .avatar{width:210px;height:210px;border-radius:50%;border:1px solid var(--line);filter:grayscale(.35) contrast(1.05);object-fit:cover}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:84px 0 56px}
+.hero h1{font:700 clamp(44px,6.2vw,80px)/.98 var(--disp);letter-spacing:-.035em}
+.hero h1 .hl{background:linear-gradient(90deg,var(--orange),#FFC08A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:26px;font-size:19px;color:var(--mute);max-width:560px}
+.hero .lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--sans);padding:13px 20px;border-radius:12px;border:1px solid var(--line);background:var(--s1);transition:transform .15s,border-color .15s,background .15s}
+.btn:hover{transform:translateY(-2px);border-color:#3A4552}
+.btn.pri{background:var(--ink);color:#0B0D10;border-color:var(--ink)}
+.btn.pri:hover{background:#fff}
+.vox{width:100%;max-width:460px;margin-left:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.vx{opacity:0;animation:drop .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.who img{width:52px;height:52px;border-radius:50%;border:2px solid var(--line)}
+.who div{font-size:14px;color:var(--mute);line-height:1.4}
+.who b{display:block;color:var(--ink);font-size:16px}
 
-  section{padding:90px 0;border-bottom:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:46px}
-  .num{font:13px var(--mono);color:var(--amber)}
-  h2{font:400 36px/1.1 var(--serif);letter-spacing:-.01em}
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:28px}
+.metric{background:var(--s1);padding:22px 24px}
+.metric b{display:block;font:700 34px/1.1 var(--disp);letter-spacing:-.02em}
+.metric span{font-size:13.5px;color:var(--mute)}
+.c-o{color:var(--orange)}.c-b{color:var(--blue)}.c-g{color:var(--green)}
+.marquee{display:flex;gap:42px;align-items:center;flex-wrap:wrap;justify-content:center;padding:26px 0 8px;color:var(--dim);font:600 17px var(--disp);letter-spacing:-.01em}
+.marquee span{transition:color .2s}.marquee span:hover{color:var(--ink)}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-  .stat{padding:26px 24px;border-right:1px solid var(--line)}
-  .stat:last-child{border-right:0}
-  .stat b{display:block;font:400 40px var(--serif);color:var(--amber)}
-  .stat span{font-size:14px;color:var(--mute)}
+/* sections */
+section{padding:96px 0 40px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sh h2{font:700 clamp(32px,4vw,48px)/1.05 var(--disp);letter-spacing:-.03em;margin-top:10px}
+.sh p{color:var(--mute);max-width:440px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:500 13px var(--mono);color:var(--mute);background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:.15s}
+.filters button[aria-pressed=true]{color:#0B0D10;background:var(--ink);border-color:var(--ink)}
 
-  .project{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line)}
-  .project:first-of-type{border-top:0;padding-top:0}
-  .project .meta{font:13px var(--mono);color:var(--dim)}
-  .project .meta .kind{display:inline-block;color:var(--amber);margin-bottom:10px}
-  .project h3{font:600 26px/1.2 var(--serif);margin-bottom:14px}
-  .project p{color:var(--mute);margin-bottom:16px}
-  .project ul{list-style:none;display:grid;gap:7px;margin-bottom:20px}
-  .project li{padding-left:20px;position:relative;font-size:15px}
-  .project li::before{content:"→";position:absolute;left:0;color:var(--amber);font-family:var(--mono)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font:12px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
-  .private{font:12px var(--mono);color:var(--dim);margin-top:10px}
+/* project grid */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{grid-column:span 3;display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card.lg{grid-column:span 6;display:grid;grid-template-columns:1.25fr 1fr}
+.card.sm{grid-column:span 2}
+.card:hover{transform:translateY(-4px);border-color:#334050;box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.card.hide{display:none}
+.cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--s2);border-bottom:1px solid var(--line)}
+.card.lg .cover{aspect-ratio:auto;min-height:340px;border-bottom:0;border-right:1px solid var(--line)}
+.cover img,.cover svg{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .cover img,.card:hover .cover svg{transform:scale(1.04)}
+.cover .tag{position:absolute;top:14px;left:14px;font:500 11px var(--mono);padding:5px 9px;border-radius:8px;background:rgba(11,13,16,.75);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--mute)}
+.body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card.lg .body{padding:34px;justify-content:center}
+.body h3{font:700 24px/1.15 var(--disp);letter-spacing:-.02em}
+.card.lg .body h3{font-size:32px}
+.body p{color:var(--mute);font-size:15px}
+.stat{display:flex;flex-direction:column;gap:2px;margin-top:4px}.stat b{white-space:nowrap}
+.stat b{font:700 28px var(--disp);letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chip{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.more{font:500 13px var(--mono);color:var(--blue);margin-top:6px}
+.card:hover .more{text-decoration:underline}
 
-  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-  .stack div{background:var(--bg);padding:24px}
-  .stack h4{font:500 13px var(--mono);color:var(--amber);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em}
-  .stack p{font-size:15px;color:var(--mute);line-height:1.9}
+/* studio */
+.studio{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:14px}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:var(--s2)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.05)}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;transition:opacity .25s}
+.shot:hover figcaption{opacity:1}
+.s-a{grid-column:span 7;grid-row:span 2}.s-b{grid-column:span 5}.s-c{grid-column:span 5}.s-d{grid-column:span 4}.s-e{grid-column:span 4}.s-f{grid-column:span 4}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.fact{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.fact b{display:block;font:700 26px var(--disp)}
+.fact span{font-size:13.5px;color:var(--mute)}
 
-  .timeline{list-style:none}
-  .timeline li{display:grid;grid-template-columns:140px 1fr;gap:30px;padding:22px 0;border-top:1px solid var(--line)}
-  .timeline li:first-child{border-top:0}
-  .timeline time{font:14px var(--mono);color:var(--amber)}
-  .timeline h4{font-weight:600;margin-bottom:4px}
-  .timeline p{color:var(--mute);font-size:15px}
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rule{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
+.rule .n{font:500 12px var(--mono);color:var(--dim)}
+.rule h3{font:700 20px/1.25 var(--disp);margin:14px 0 10px;letter-spacing:-.01em}
+.rule p{font-size:14.5px;color:var(--mute)}
+.rule::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;transform:rotate(45deg);opacity:.18}
+.rule:nth-child(1)::after{background:var(--green)}.rule:nth-child(2)::after{background:var(--blue)}.rule:nth-child(3)::after{background:var(--orange)}.rule:nth-child(4)::after{background:var(--ink)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;border:1px dashed #2E3742;border-radius:var(--r);font:13px var(--mono);color:var(--mute)}
+.flow span{padding:7px 11px;border-radius:9px;background:var(--s2);border:1px solid var(--line);color:var(--ink)}
+.flow em{font-style:normal;color:var(--dim)}
+.flow .ok{border-color:rgba(63,208,122,.4);color:var(--green)}
 
-  .repos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .repo{display:block;padding:22px;border:1px solid var(--line);border-radius:6px;text-decoration:none;transition:.15s;background:var(--bg2)}
-  .repo:hover{border-color:var(--amber)}
-  .repo b{font:500 15px var(--mono)}
-  .repo p{color:var(--mute);font-size:14px;margin:8px 0 12px}
-  .repo small{font:12px var(--mono);color:var(--dim)}
+/* path */
+.path{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:8px}
+.path::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:linear-gradient(90deg,var(--line),var(--blue),var(--orange))}
+.step{position:relative;padding:44px 14px 0 0}
+.step::before{content:"";position:absolute;top:15px;left:0;width:14px;height:14px;transform:rotate(45deg);background:var(--bg);border:2px solid var(--blue)}
+.step:last-child::before{border-color:var(--orange);background:var(--orange)}
+.step time{font:500 13px var(--mono);color:var(--dim)}
+.step b{display:block;font:600 16px/1.3 var(--disp);margin:6px 0 4px}
+.step p{font-size:13.5px;color:var(--mute)}
 
-  .contact{text-align:center;padding:110px 0;border-bottom:0}
-  .contact h2{font-size:clamp(34px,5vw,56px);margin-bottom:18px}
-  .contact p{color:var(--mute);margin-bottom:34px}
-  .contact .cta{justify-content:center}
-  footer{padding:30px 0;font:13px var(--mono);color:var(--dim);border-top:1px solid var(--line)}
+/* contact */
+.contact{margin:80px 0 0;padding:64px 48px;border:1px solid var(--line);border-radius:28px;background:radial-gradient(600px 300px at 100% 0,rgba(79,140,255,.18),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(255,138,61,.12),transparent 70%),var(--s1);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.contact h2{font:700 clamp(34px,4.6vw,58px)/1.02 var(--disp);letter-spacing:-.035em}
+.contact p{color:var(--mute);margin-top:16px;max-width:480px}
+.clinks{display:grid;gap:12px}
+.clinks a{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(11,13,16,.5);transition:.15s}
+.clinks a:hover{border-color:var(--ink);transform:translateX(4px)}
+.clinks small{display:block;font:12px var(--mono);color:var(--dim)}
+footer{padding:40px 0 50px;color:var(--dim);font:13px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+/* dialog */
+dialog{margin:auto;width:min(860px,calc(100% - 32px));max-height:calc(100% - 48px);background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:0;overflow:auto}
+dialog{scrollbar-width:thin;scrollbar-color:#2E3742 transparent}dialog::backdrop{background:rgba(5,7,9,.75);backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.dh{position:relative}
+.dh .cover{aspect-ratio:21/9;border-bottom:1px solid var(--line)}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(11,13,16,.8);color:var(--ink);font-size:18px;cursor:pointer}
+.db{padding:30px 34px 36px}
+.db h3{font:700 34px/1.1 var(--disp);letter-spacing:-.025em;margin:8px 0 6px}
+.db .sub{color:var(--mute)}
+.case{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.case div{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.case h4{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.case p{font-size:14.5px;color:var(--mute)}
+.db ul{list-style:none;display:grid;gap:10px;margin:8px 0 20px}
+.db li{padding-left:22px;position:relative;color:var(--mute);font-size:15px}
+.db li b{color:var(--ink);font-weight:600}
+.db li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;transform:rotate(45deg);background:var(--blue)}
+.note{font:12.5px var(--mono);color:var(--dim);margin-top:10px}
+.lb{width:min(1200px,calc(100% - 32px));background:#000}
+.lb img{width:100%}
+.lb p{padding:14px 18px;color:var(--mute);font-size:14px}
 
-  .priv-intro{color:var(--mute);max-width:680px;margin:-22px 0 34px}
-  .ptable{width:100%;border-collapse:collapse;font-size:15px}
-  .ptable th{font:500 12px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:0 16px 12px 0;border-bottom:1px solid var(--line)}
-  .ptable td{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mute)}
-  .ptable td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
-  .ptable td:first-child small{display:block;font:400 12px var(--mono);color:var(--amber);margin-top:3px}
-  .ptable td.st{font:12px/1.7 var(--mono);color:var(--dim)}
-  .ptable td.rol{color:var(--ink);font-size:14px}
-  @media (max-width:820px){
-    .ptable thead{display:none}
-    .ptable tr{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
-    .ptable td{display:block;padding:3px 0;border:0}
-  }
-  @media (max-width:820px){
-    nav ul{display:none}
-    .hero{grid-template-columns:1fr}
-    .avatar{width:120px;height:120px;order:-1}
-    header{padding:70px 0 60px}
-    .stats{grid-template-columns:1fr 1fr}
-    .stat:nth-child(2){border-right:0}
-    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .project{grid-template-columns:1fr;gap:16px}
-    .stack{grid-template-columns:1fr 1fr}
-    .timeline li{grid-template-columns:1fr;gap:6px}
-    .repos{grid-template-columns:1fr}
-  }
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.vx,.reveal{opacity:1;transform:none}}
+@media (max-width:900px){
+  .links a:not(.pill){display:none}
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .vox{max-width:300px;margin:0 auto;order:-1}
+  .metrics{grid-template-columns:1fr 1fr}
+  .card,.card.sm{grid-column:span 6}
+  .card.lg{grid-template-columns:1fr}
+  .card.lg .cover{min-height:220px;border-right:0;border-bottom:1px solid var(--line)}
+  .studio{grid-template-columns:1fr 1fr}.studio{grid-auto-rows:150px}.studio .shot{grid-column:span 1!important;grid-row:auto!important}.s-a{grid-column:span 2!important}
+  .facts,.how{grid-template-columns:1fr 1fr}
+  .path{grid-template-columns:1fr;gap:6px}.path::before{left:6px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--line),var(--blue),var(--orange))}
+  .step{padding:4px 0 14px 34px}.step::before{top:8px;left:0}
+  .contact{grid-template-columns:1fr;padding:40px 26px}
+  .case{grid-template-columns:1fr}
+  .db{padding:24px}
+}
 </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <div class="wrap">
-    <a class="logo" href="#">~/mexzziv<span>$</span></a>
-    <ul>
-      <li><a href="#proyectos">proyectos</a></li>
-      <li><a href="#privado">privado</a></li>
-      <li><a href="#stack">stack</a></li>
-      <li><a href="#trayectoria">trayectoria</a></li>
-      <li><a href="#contacto">contacto</a></li>
-    </ul>
+    <a class="brand" href="#top" aria-label="Inicio">
+      <svg viewBox="-32 -4 64 72" aria-hidden="true"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,64 -30,49" fill="#4F8CFF"/><polygon points="30,15 0,30 0,64 30,49" fill="#2F5FC4"/></svg>
+      mexzziv
+    </a>
+    <div class="links">
+      <a href="#trabajo">Trabajo</a>
+      <a href="#estudio">Estudio 3D</a>
+      <a href="#como">Cómo trabajo</a>
+      <a href="#contacto">Contacto</a>
+      <a class="pill" href="#contacto"><i></i>Disponible</a>
+    </div>
   </div>
 </nav>
 
-<header>
-  <div class="wrap hero">
+<main id="top" class="wrap">
+  <header class="hero">
     <div>
-      <p class="tag">Disponible para proyectos y colaboraciones</p>
-      <h1>Iván Márquez.<br>Construyo software que <em>opera negocios reales.</em></h1>
-      <p class="lead">Ingeniero en Sistemas Computacionales y desarrollador full-stack en México. Desde 2015 hago plataformas SaaS, puntos de venta, facturación electrónica, analítica y sistemas de trading automatizado: desde el diseño de la arquitectura hasta la operación en producción.</p>
+      <div class="who">
+        <img src="https://avatars.githubusercontent.com/u/8380391?v=4" alt="Foto de Iván Márquez">
+        <div><b>Iván Márquez</b>Full Stack · Back-End PHP (Laravel) · Estado de México</div>
+      </div>
+      <h1>Construyo sistemas que <span class="hl">aguantan el 14 de febrero.</span></h1>
+      <p class="lead">Ese día un e-commerce de flores recibe <b>hasta 10 veces sus pedidos normales</b>. Llevo más de 7 años en sistemas así: e-commerce, fintech, telecomunicaciones y una <b>plataforma POS multi-tenant</b>. En mis ratos libres hago <b>documentales 3D</b> con un motor propio.</p>
       <div class="cta">
-        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn pri" href="#trabajo">Ver mi trabajo ↓</a>
+        <a class="btn" href="mailto:ivan_me_2@hotmail.com">Escríbeme</a>
         <a class="btn" href="https://github.com/mexzziv" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <img class="avatar" src="https://avatars.githubusercontent.com/u/8380391?v=4" alt="Foto de Iván Márquez">
+    <svg class="vox" viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escena de cubos voxel en forma de barras que crecen"><g transform="translate(200,210)"><g class="vx" style="animation-delay:0.00s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(170,225)"><g class="vx" style="animation-delay:0.03s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(230,225)"><g class="vx" style="animation-delay:0.06s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(140,240)"><g class="vx" style="animation-delay:0.09s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(200,240)"><g class="vx" style="animation-delay:0.12s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(260,240)"><g class="vx" style="animation-delay:0.15s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(170,195)"><g class="vx" style="animation-delay:0.18s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(110,255)"><g class="vx" style="animation-delay:0.21s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(170,255)"><g class="vx" style="animation-delay:0.24s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(230,255)"><g class="vx" style="animation-delay:0.27s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(290,255)"><g class="vx" style="animation-delay:0.30s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(200,210)"><g class="vx" style="animation-delay:0.33s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(140,270)"><g class="vx" style="animation-delay:0.36s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(200,270)"><g class="vx" style="animation-delay:0.39s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(260,270)"><g class="vx" style="animation-delay:0.42s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(320,270)"><g class="vx" style="animation-delay:0.45s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(230,225)"><g class="vx" style="animation-delay:0.48s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(110,225)"><g class="vx" style="animation-delay:0.51s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(200,180)"><g class="vx" style="animation-delay:0.54s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(170,285)"><g class="vx" style="animation-delay:0.57s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(230,285)"><g class="vx" style="animation-delay:0.60s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(290,285)"><g class="vx" style="animation-delay:0.63s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(350,285)"><g class="vx" style="animation-delay:0.66s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(260,240)"><g class="vx" style="animation-delay:0.69s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(140,240)"><g class="vx" style="animation-delay:0.72s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(230,195)"><g class="vx" style="animation-delay:0.75s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(200,300)"><g class="vx" style="animation-delay:0.78s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(260,300)"><g class="vx" style="animation-delay:0.81s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(320,300)"><g class="vx" style="animation-delay:0.84s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(290,255)"><g class="vx" style="animation-delay:0.87s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(260,210)"><g class="vx" style="animation-delay:0.90s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(230,165)"><g class="vx" style="animation-delay:0.93s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(230,315)"><g class="vx" style="animation-delay:0.96s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(290,315)"><g class="vx" style="animation-delay:0.99s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(320,270)"><g class="vx" style="animation-delay:1.02s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(200,270)"><g class="vx" style="animation-delay:1.05s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7BE3A4"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#3FD07A"/><polygon points="30,15 0,30 0,60 30,45" fill="#25985A"/></g></g><g transform="translate(290,225)"><g class="vx" style="animation-delay:1.08s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(260,180)"><g class="vx" style="animation-delay:1.11s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(260,330)"><g class="vx" style="animation-delay:1.14s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(320,240)"><g class="vx" style="animation-delay:1.17s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(290,195)"><g class="vx" style="animation-delay:1.20s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(260,150)"><g class="vx" style="animation-delay:1.23s"><polygon points="0,0 30,15 0,30 -30,15" fill="#7AA7FF"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#4F8CFF"/><polygon points="30,15 0,30 0,60 30,45" fill="#2F5FC4"/></g></g><g transform="translate(260,300)"><g class="vx" style="animation-delay:1.26s"><polygon points="0,0 30,15 0,30 -30,15" fill="#E8EDF2"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#B9C2CC"/><polygon points="30,15 0,30 0,60 30,45" fill="#8994A0"/></g></g><g transform="translate(320,210)"><g class="vx" style="animation-delay:1.29s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(290,165)"><g class="vx" style="animation-delay:1.32s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(320,180)"><g class="vx" style="animation-delay:1.35s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(290,135)"><g class="vx" style="animation-delay:1.38s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(320,150)"><g class="vx" style="animation-delay:1.41s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(320,120)"><g class="vx" style="animation-delay:1.44s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g><g transform="translate(320,90)"><g class="vx" style="animation-delay:1.47s"><polygon points="0,0 30,15 0,30 -30,15" fill="#FFB27A"/><polygon points="-30,15 0,30 0,60 -30,45" fill="#FF8A3D"/><polygon points="30,15 0,30 0,60 30,45" fill="#C9611F"/></g></g></svg>
+  </header>
+
+  <div class="metrics reveal">
+    <div class="metric"><b class="c-o">1,200</b><span>pedidos en un día pico, en el e-commerce que ayudé a migrar</span></div>
+    <div class="metric"><b class="c-b">2 s → &lt;1 s</b><span>respuesta del catálogo después de mi caché</span></div>
+    <div class="metric"><b class="c-g">1,400+</b><span>commits míos en la plataforma POS</span></div>
+    <div class="metric"><b>10,000</b><span>usuarios activos en el operador móvil en Rails</span></div>
   </div>
-</header>
-
-<section style="padding:56px 0">
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat"><b>10+</b><span>años programando</span></div>
-      <div class="stat"><b>1,100+</b><span>commits en la plataforma POS en 2026</span></div>
-      <div class="stat"><b>4</b><span>servicios en una sola plataforma SaaS</span></div>
-      <div class="stat"><b>20+</b><span>repos privados, además de los públicos</span></div>
-    </div>
+  <div class="marquee" aria-label="Empresas donde he trabajado">
+    <span>EnviaFlores</span><span>Grupo Panamotors</span><span>Betterware Connect</span><span>Capital y Fondeo</span><span>CodeWave Innovations</span>
   </div>
-</section>
 
-<section id="proyectos">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2>Proyectos destacados</h2></div>
-
-    <article class="project">
-      <div class="meta">
-        <span class="kind">SaaS · 2026</span><br>
-        Full-stack, arquitectura,<br>DevOps y QA
+  <!-- TRABAJO -->
+  <section id="trabajo">
+    <div class="sh">
+      <div><span class="k">01 · Trabajo seleccionado</span><h2>Proyectos con resultados medibles</h2></div>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button aria-pressed="true" data-f="all">Todo</button>
+        <button aria-pressed="false" data-f="trabajo">Empresas</button>
+        <button aria-pressed="false" data-f="producto">Producto propio</button>
+        <button aria-pressed="false" data-f="lab">Laboratorio</button>
       </div>
-      <div>
-        <h3>Plataforma POS multi-tenant</h3>
-        <p>Sistema de punto de venta en la nube para comercios y restaurantes en México. Cada empresa opera aislada, con su propio inventario, sucursales, usuarios y facturación.</p>
-        <ul>
-          <li>Backend en Laravel con PostgreSQL y Redis, app móvil en React Native/Expo, panel de superadmin en Next.js y microservicio de analítica e IA en FastAPI</li>
-          <li>Facturación electrónica CFDI, pasarelas de pago, modo offline con sincronización automática, módulo de restaurante con KDS y comercio por WhatsApp</li>
-          <li>Pronósticos de ventas, detección de anomalías, segmentación RFM y un chatbot que responde según el rol del usuario</li>
-          <li>Detecté y corregí una condición de carrera en las órdenes: con 30 terminales concurrentes solo el 37% de las ventas se completaba; después del arreglo, 100% con 50 terminales (pruebas de carga con k6)</li>
-          <li>Suites de PHPUnit, Jest, pytest y E2E; CI con runners self-hosted, Sentry, pentest interno con 10 hallazgos corregidos y documentación PCI-DSS y LFPDPPP</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Laravel</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">React Native</span><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span>
+    </div>
+
+    <div class="grid">
+      <!-- POS -->
+      <button class="card lg reveal" data-cat="producto" data-open="d-pos">
+        <div class="cover">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16233D"/><stop offset="1" stop-color="#0E141C"/></linearGradient></defs>
+            <rect width="640" height="400" fill="url(#pg)"/>
+            <g opacity=".5" stroke="#233552"><path d="M0 80H640M0 160H640M0 240H640M0 320H640M128 0V400M256 0V400M384 0V400M512 0V400"/></g>
+            <rect x="56" y="58" width="300" height="290" rx="18" fill="#0B0F15" stroke="#2A3A55"/>
+            <text x="80" y="96" fill="#9AA5B1" font-family="JetBrains Mono,monospace" font-size="13">Caja 2 · Tienda Centro</text>
+            <g font-family="Inter,sans-serif" font-size="15" fill="#E8EDF2">
+              <text x="80" y="136">Café americano</text><text x="330" y="136" text-anchor="end">$45.00</text>
+              <text x="80" y="166">Pan de elote ×2</text><text x="330" y="166" text-anchor="end">$70.00</text>
+              <text x="80" y="196">Agua mineral</text><text x="330" y="196" text-anchor="end">$28.00</text>
+            </g>
+            <path d="M80 214H330" stroke="#2A3A55" stroke-dasharray="4 4"/>
+            <text x="80" y="246" fill="#9AA5B1" font-family="Inter,sans-serif" font-size="14">Total</text>
+            <text x="330" y="248" text-anchor="end" fill="#E8EDF2" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700">$143.00</text>
+            <rect x="80" y="276" width="250" height="48" rx="12" fill="#3FD07A"/>
+            <text x="205" y="306" text-anchor="middle" fill="#06210F" font-family="Inter,sans-serif" font-size="15" font-weight="600">✓ Cobrado con Mercado Pago</text>
+            <g font-family="JetBrains Mono,monospace" font-size="12">
+              <rect x="390" y="78" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="414" cy="106" r="8" fill="#FF8A3D"/><text x="432" y="102" fill="#E8EDF2">tenant: cafeteria</text><text x="432" y="120" fill="#66717D">QR · cuenta propia</text>
+              <rect x="410" y="150" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="434" cy="178" r="8" fill="#4F8CFF"/><text x="452" y="174" fill="#E8EDF2">tenant: taller</text><text x="452" y="192" fill="#66717D">terminal Point</text>
+              <rect x="390" y="222" width="200" height="56" rx="12" fill="#11151B" stroke="#2A3A55"/><circle cx="414" cy="250" r="8" fill="#3FD07A"/><text x="432" y="246" fill="#E8EDF2">tenant: farmacia</text><text x="432" y="264" fill="#66717D">CFDI · autofactura</text>
+              <text x="390" y="318" fill="#66717D">cada comercio, aislado</text>
+            </g>
+          </svg>
+          <span class="tag">Ilustración · repositorio privado</span>
         </div>
-        <p class="private">// repositorio privado · demo disponible bajo solicitud</p>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="meta">
-        <span class="kind">Fintech · 2026</span><br>
-        Autor principal
-      </div>
-      <div>
-        <h3>Bot de trading algorítmico</h3>
-        <p>Sistema de trading automatizado para mercados de predicción (Polymarket), diseñado para que una misma estrategia pueda probarse con datos históricos, simularse en vivo y operar con dinero real sin cambiar su lógica.</p>
-        <ul>
-          <li>Arquitectura hexagonal (puertos y adaptadores): la estrategia y el control de riesgo no dependen del exchange</li>
-          <li>Modos backtest, paper y live sobre el mismo dominio; solo cambia el adaptador de ejecución</li>
-          <li>Ingesta de precios en tiempo real por WebSocket desde varias fuentes, con watchdogs y reconexión automática</li>
-          <li>Clúster de workers de investigación, almacén de eventos y dashboard de monitoreo; optimización de parámetros con algoritmos genéticos</li>
-          <li>Diagnóstico de rendimiento en producción con py-spy (contención del GIL) y caché de estadísticas que llevó un endpoint de ~5 s a ~1 ms</li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">asyncio</span><span class="chip">WebSockets</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">pytest</span><span class="chip">ruff · mypy</span>
+        <div class="body">
+          <span class="k">Producto SaaS · 2026 · autor principal</span>
+          <h3>Plataforma POS multi-tenant</h3>
+          <p>Punto de venta en la nube para comercios y restaurantes de México: app móvil, panel web, API y un microservicio de analítica e IA. Cada comercio cobra con su propia cuenta de Mercado Pago.</p>
+          <div class="stat"><b class="c-g">37 % → 100 %</b><span>ventas exitosas con decenas de cajas cobrando al mismo tiempo, tras corregir una condición de carrera</span></div>
+          <div class="chips"><span class="chip">Laravel</span><span class="chip">PostgreSQL</span><span class="chip">React Native</span><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">k6</span></div>
+          <span class="more">Ver caso completo →</span>
         </div>
-        <p class="private">// repositorio privado</p>
-      </div>
-    </article>
+      </button>
 
-    <article class="project">
-      <div class="meta">
-        <span class="kind">SaaS · 2022</span><br>
-        Desarrollo full-stack
-      </div>
-      <div>
-        <h3>Tienda Fácil</h3>
-        <p>Punto de venta en la nube hecho con Ruby on Rails, con su API para clientes móviles. Es el antecesor directo de la plataforma POS actual.</p>
-        <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">REST API</span><span class="chip">PostgreSQL</span></div>
-        <p class="private">// repositorio privado</p>
-      </div>
-    </article>
+      <!-- EnviaFlores -->
+      <button class="card reveal" data-cat="trabajo" data-open="d-ef">
+        <div class="cover">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="400" fill="#1A1210"/>
+            <g font-family="JetBrains Mono,monospace" font-size="13" fill="#9AA5B1"><text x="48" y="58">pedidos por día</text><text x="372" y="58">respuesta del catálogo</text></g>
+            <rect x="48" y="300" width="80" height="30" rx="6" fill="#4A3A33"/><rect x="160" y="110" width="80" height="220" rx="6" fill="#FF8A3D"/>
+            <g font-family="Space Grotesk,sans-serif" font-weight="700" fill="#E8EDF2"><text x="88" y="288" text-anchor="middle" font-size="20">150</text><text x="200" y="98" text-anchor="middle" font-size="24">1,200</text></g>
+            <g font-family="Inter,sans-serif" font-size="13" fill="#9AA5B1"><text x="88" y="354" text-anchor="middle">día normal</text><text x="200" y="354" text-anchor="middle">14 de febrero</text></g>
+            <path d="M320 80V350" stroke="#3A2C27"/>
+            <rect x="372" y="150" width="200" height="34" rx="6" fill="#4A3A33"/><rect x="372" y="236" width="92" height="34" rx="6" fill="#3FD07A"/>
+            <g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" fill="#E8EDF2"><text x="584" y="175">2 s</text><text x="476" y="261">&lt;1 s</text></g>
+            <g font-family="Inter,sans-serif" font-size="13" fill="#9AA5B1"><text x="372" y="140">antes</text><text x="372" y="226">con caché por capas</text></g>
+            <text x="48" y="388" font-family="JetBrains Mono,monospace" font-size="11" fill="#66717D">día normal: 100 a 200 pedidos</text>
+          </svg>
+          <span class="tag" style="top:auto;bottom:14px;left:auto;right:14px">Datos reales · gráfica propia</span>
+        </div>
+        <div class="body">
+          <span class="k">EnviaFlores · 2023–2026</span>
+          <h3>Un catálogo listo para San Valentín</h3>
+          <p>El e-commerce nuevo en Laravel salió a producción el mismísimo 14 de febrero, y sin caché. Rediseñé las consultas y armé un caché por capas.</p>
+          <div class="chips"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">CakePHP → Laravel</span></div>
+          <span class="more">Ver caso completo →</span>
+        </div>
+      </button>
 
-    <article class="project">
-      <div class="meta">
-        <span class="kind">Software a la medida · 2015–2016</span><br>
-        Desarrollo y capacitación
-      </div>
-      <div>
-        <h3>Plataformas institucionales</h3>
-        <p>Plataforma de control de pacientes, expedientes, citas y estadísticas para psicólogos (CAPA Atlacomulco), y plataforma educativa de control escolar, calificaciones y horarios para la EPO 57. Incluyó capacitar a los usuarios finales.</p>
-        <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">JavaScript</span></div>
-      </div>
-    </article>
-  </div>
-</section>
+      <!-- Estudio -->
+      <button class="card reveal" data-cat="lab" data-open="d-studio">
+        <div class="cover"><img src="assets/bermudas_15.jpg" alt="Cuadro del documental del Triángulo de las Bermudas: un barco de cubos en el mar" loading="lazy"><span class="tag">Render real · Blender</span></div>
+        <div class="body">
+          <span class="k">Laboratorio · 2026</span>
+          <h3>Estudio de documentales 3D</h3>
+          <p>Escribo un guion y el motor lo convierte en un documental animado en Blender: escenarios de la época correcta, mapas con geografía real y subtítulos.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Blender</span><span class="chip">Whisper</span><span class="chip">Claude Code</span></div>
+          <span class="more">Ver caso completo →</span>
+        </div>
+      </button>
 
-<section id="privado">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2>Trabajo privado</h2></div>
-    <p class="priv-intro">La mayor parte de mi trabajo vive en repositorios privados: más de 20 repos propios, además de proyectos de organización. Aquí va un resumen sin código ni datos de clientes. Puedo mostrar demos o recorrer el código en una entrevista.</p>
-    <table class="ptable">
-      <thead><tr><th>Proyecto</th><th>Qué es</th><th>Stack</th><th>Mi rol</th></tr></thead>
-      <tbody>
-        <tr><td>Plataforma POS SaaS<small>2026</small></td><td>Punto de venta multi-tenant para comercios y restaurantes: inventario, sucursales, CFDI, pagos, modo offline, KDS, WhatsApp e IA.</td><td class="st">Laravel · PostgreSQL · Redis · React Native · Next.js · FastAPI</td><td class="rol">Co-desarrollador principal, con 1,100+ commits: backend, pruebas, seguridad y CI/CD</td></tr>
-        <tr><td>Bot de trading algorítmico<small>2026</small></td><td>Trading automatizado en mercados de predicción, con backtest, paper y live, feeds en tiempo real y optimización genética.</td><td class="st">Python · asyncio · WebSockets · FastAPI · Docker</td><td class="rol">Autor principal (~120 commits)</td></tr>
-        <tr><td>Store API<small>2022 – 2025</small></td><td>API REST de gestión de tiendas con dueños, empleados, tiendas y autenticación por token, i18n ES/EN y borrado lógico.</td><td class="st">Rails 8 · PostgreSQL · JWT · RSpec · Docker</td><td class="rol">Autor principal</td></tr>
-        <tr><td>Tienda Fácil<small>2022 – 2023</small></td><td>Punto de venta en la nube con autenticación JWT; antecesor de la plataforma POS actual.</td><td class="st">Rails · PostgreSQL · Docker</td><td class="rol">Autor principal</td></tr>
-        <tr><td>APIs para clientes<small>2021 · 2023</small></td><td>Backends y paneles administrativos a la medida.</td><td class="st">Laravel · Vue · MySQL</td><td class="rol">Desarrollador</td></tr>
-        <tr><td>Tiendas en línea<small>2019</small></td><td>E-commerce y plataforma de desarrollo web para clientes.</td><td class="st">Rails · JavaScript</td><td class="rol">Desarrollador</td></tr>
-        <tr><td>Laboratorios<small>2023 – 2024</small></td><td>Plantillas Docker para Laravel y CakePHP, paneles con Orchid, testing con PHPUnit y curso de PostgreSQL.</td><td class="st">PHP · Docker · PostgreSQL</td><td class="rol">Autor</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+      <!-- Trading -->
+      <button class="card sm reveal" data-cat="lab" data-open="d-bot">
+        <div class="cover">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="400" fill="#0E1512"/>
+            <g stroke="#1C2A24"><path d="M0 100H640M0 200H640M0 300H640"/></g>
+            <g id="candles"></g>
+            <path d="M40 270 C120 250,160 280,220 230 S330 170,380 190 S480 120,600 110" fill="none" stroke="#4F8CFF" stroke-width="3" stroke-dasharray="6 6"/>
+            <rect x="380" y="290" width="220" height="70" rx="12" fill="#0B0F0D" stroke="#24382E"/>
+            <text x="400" y="320" font-family="Space Grotesk,sans-serif" font-size="26" font-weight="700" fill="#3FD07A">71 %</text>
+            <text x="400" y="344" font-family="JetBrains Mono,monospace" font-size="12" fill="#9AA5B1">acierto · 31 operaciones</text>
+          </svg>
+          <span class="tag">Ilustración</span>
+        </div>
+        <div class="body">
+          <span class="k">Laboratorio · 2026</span>
+          <h3>Bot de trading para Polymarket</h3>
+          <p>Opera ciclos de 5 minutos sobre el precio de BTC, con un algoritmo genético que reajusta sus parámetros en caliente.</p>
+          <span class="more">Ver caso →</span>
+        </div>
+      </button>
 
-<section id="stack">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2>Stack</h2></div>
-    <div class="stack">
-      <div><h4>Backend</h4><p>PHP · Laravel<br>Ruby on Rails<br>Python · FastAPI<br>Node.js · CakePHP</p></div>
-      <div><h4>Frontend y móvil</h4><p>TypeScript<br>React Native · Expo<br>Next.js · Tailwind<br>HTML · CSS</p></div>
-      <div><h4>Datos</h4><p>PostgreSQL · MySQL<br>Redis · SQLite<br>Event sourcing<br>Pronósticos y anomalías</p></div>
-      <div><h4>Infra y calidad</h4><p>Docker · Compose<br>GitHub Actions<br>Linux (Arch)<br>PHPUnit · pytest · k6</p></div>
+      <!-- Pulso -->
+      <button class="card sm reveal" data-cat="lab" data-open="d-pulso">
+        <div class="cover">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="400" fill="#0F1220"/>
+            <rect x="40" y="40" width="560" height="320" rx="14" fill="#0A0C15" stroke="#262B44"/>
+            <circle cx="66" cy="64" r="6" fill="#FF5F57"/><circle cx="86" cy="64" r="6" fill="#FEBC2E"/><circle cx="106" cy="64" r="6" fill="#28C840"/>
+            <g font-family="JetBrains Mono,monospace" font-size="17">
+              <text x="66" y="112" fill="#3FD07A">$ <tspan fill="#E8EDF2">pulso estado</tspan></text>
+              <text x="66" y="150" fill="#9AA5B1">fuentes   <tspan fill="#E8EDF2">INEGI · datos.gob.mx</tspan></text>
+              <text x="66" y="182" fill="#9AA5B1">motor     <tspan fill="#E8EDF2">DuckDB</tspan></text>
+              <text x="66" y="214" fill="#9AA5B1">analista  <tspan fill="#7AA7FF">sonnet</tspan></text>
+              <text x="66" y="246" fill="#9AA5B1">ingesta   <tspan fill="#FFB27A">haiku</tspan></text>
+              <text x="66" y="278" fill="#9AA5B1">verifica  <tspan fill="#FFB27A">haiku</tspan></text>
+              <text x="66" y="320" fill="#3FD07A">$ <tspan fill="#E8EDF2">▍</tspan></text>
+            </g>
+          </svg>
+          <span class="tag">Ilustración</span>
+        </div>
+        <div class="body">
+          <span class="k">Laboratorio · en curso</span>
+          <h3>Pulso MX</h3>
+          <p>Análisis de datos públicos de México con agentes de IA y un servidor MCP propio.</p>
+          <span class="more">Ver caso →</span>
+        </div>
+      </button>
+
+      <!-- Voz -->
+      <button class="card sm reveal" data-cat="lab" data-open="d-voz">
+        <div class="cover">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="640" height="400" fill="#17101C"/>
+            <g id="wave"></g>
+            <g font-family="JetBrains Mono,monospace" font-size="13">
+              <rect x="40" y="300" width="150" height="40" rx="10" fill="#21182A" stroke="#3A2C48"/><text x="115" y="325" text-anchor="middle" fill="#9AA5B1">toma A · 0.71</text>
+              <rect x="245" y="300" width="150" height="40" rx="10" fill="#122A1C" stroke="#3FD07A"/><text x="320" y="325" text-anchor="middle" fill="#3FD07A">toma B · elegida</text>
+              <rect x="450" y="300" width="150" height="40" rx="10" fill="#21182A" stroke="#3A2C48"/><text x="525" y="325" text-anchor="middle" fill="#9AA5B1">toma C · 0.64</text>
+            </g>
+          </svg>
+          <span class="tag">Ilustración</span>
+        </div>
+        <div class="body">
+          <span class="k">Laboratorio · en curso</span>
+          <h3>Clonación de voz</h3>
+          <p>Un modelo de voz en español con acento mexicano. Whisper elige la mejor de 3 tomas por párrafo.</p>
+          <span class="more">Ver caso →</span>
+        </div>
+      </button>
+
+      <!-- Betterware -->
+      <button class="card reveal" data-cat="trabajo" data-open="d-bw">
+        <div class="body">
+          <span class="k">Betterware Connect · 2021–2022</span>
+          <h3>Un operador móvil sobre Rails</h3>
+          <p>Altas con número nuevo o portado, planes, recargas y consumo de datos integrados con Altan Redes, más envío a buró de crédito.</p>
+          <div class="stat"><b class="c-b">85–90 %</b><span>cobertura de pruebas con RSpec · ~10,000 usuarios activos</span></div>
+          <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">RSpec</span><span class="chip">AWS</span><span class="chip">GitLab</span></div>
+          <span class="more">Ver caso →</span>
+        </div>
+      </button>
+
+      <!-- Capital y Fondeo -->
+      <button class="card reveal" data-cat="trabajo" data-open="d-cyf">
+        <div class="body">
+          <span class="k">Capital y Fondeo · 2019–2021</span>
+          <h3>Una fintech desde cero, con un equipo de 5</h3>
+          <p>Fui líder técnico de 5 desarrolladores junior. Pasamos los sistemas de PHP puro a Laravel e integramos 4 pasarelas de pago.</p>
+          <div class="stat"><b class="c-o">CURP</b><span>basta para llenar los datos del cliente: ya no se capturan a mano</span></div>
+          <div class="chips"><span class="chip">Laravel</span><span class="chip">Stripe</span><span class="chip">Openpay</span><span class="chip">Twilio</span><span class="chip">Scrum</span></div>
+          <span class="more">Ver caso →</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ESTUDIO -->
+  <section id="estudio">
+    <div class="sh">
+      <div><span class="k">02 · Estudio 3D</span><h2>Un guion entra, un documental sale</h2></div>
+      <p>Cuadros reales de los documentales que generó el motor para el canal <a href="https://www.youtube.com/@platicandola4835" target="_blank" rel="noopener" style="color:var(--blue)">PlaticandoLA</a>. Pasa el cursor para leer qué muestra cada uno.</p>
+    </div>
+    <div class="studio reveal">
+      <figure class="shot s-a"><img src="assets/titanic_2.jpg" alt="Mapa de cubos con la ruta del Titanic: Southampton, Cherburgo, Queenstown y Nueva York" loading="lazy"><figcaption>Titanic · ruta con geografía real: Southampton, Cherburgo, Queenstown y Nueva York.</figcaption></figure>
+      <figure class="shot s-b"><img src="assets/titanic_7.jpg" alt="Casco del Titanic con letreros de placas dobladas y remaches" loading="lazy"><figcaption>Titanic · el casco explicado: placas dobladas, remaches y costado derecho.</figcaption></figure>
+      <figure class="shot s-c"><img src="assets/volcan_7.jpg" alt="Volcán de cubos con cráter, magma y burbujas de gas señalados" loading="lazy"><figcaption>Volcanes · las partes del volcán, señaladas sobre la escena.</figcaption></figure>
+      <figure class="shot s-d"><img src="assets/volcan_11.jpg" alt="Letrero de cubos: erupción del Tambora, 1815" loading="lazy"><figcaption>Volcanes · datos en tipografía de bloques: Tambora, 1815.</figcaption></figure>
+      <figure class="shot s-e"><img src="assets/llorona_10.jpg" alt="Letrero de cubos: 120 versiones de todo México" loading="lazy"><figcaption>La Llorona · 120 versiones de la leyenda, de todo México.</figcaption></figure>
+      <figure class="shot s-f"><img src="assets/bermudas_14.jpg" alt="Barcos de cubos en el mar del Triángulo de las Bermudas" loading="lazy"><figcaption>Bermudas · barcos del catálogo de modelos convertidos a cubos.</figcaption></figure>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><b class="c-o">6</b><span>documentales renderizados de principio a fin</span></div>
+      <div class="fact"><b class="c-b">2,812</b><span>modelos 3D convertidos a cubos</span></div>
+      <div class="fact"><b class="c-g">10,000</b><span>lugares con coordenadas reales para los mapas</span></div>
+      <div class="fact"><b>6</b><span>skills de Claude Code, del guion a la publicación</span></div>
+    </div>
+  </section>
+
+  <!-- COMO -->
+  <section id="como">
+    <div class="sh">
+      <div><span class="k">03 · Cómo trabajo</span><h2>Agentes de IA, con reglas</h2></div>
+      <p>Uso Claude Code a diario, en el trabajo y en mis proyectos. La velocidad la pone la IA; la confianza la ponen estas reglas.</p>
+    </div>
+    <div class="how reveal">
+      <div class="rule"><span class="n">01</span><h3>Si no tiene prueba, no está terminado.</h3><p>Cada PR dice qué bug cubre, qué prueba lo demuestra y qué riesgo queda.</p></div>
+      <div class="rule"><span class="n">02</span><h3>Un tenant nunca ve datos de otro.</h3><p>Los cambios de pagos, permisos o inventario llevan una prueba negativa entre comercios.</p></div>
+      <div class="rule"><span class="n">03</span><h3>Primero se mide, luego se optimiza.</h3><p>Pruebas de carga con k6 y Locust antes de tocar el código, y otra vez después.</p></div>
+      <div class="rule"><span class="n">04</span><h3>La IA propone; el CI y una persona deciden.</h3><p>Cada agente usa el modelo más barato que hace bien su tarea, y nada se integra sin CI en verde.</p></div>
+    </div>
+    <div class="flow reveal" aria-label="Flujo de un cambio">
+      <span>Issue</span><em>→</em><span>Rama propia</span><em>→</em><span>Agente: código + pruebas</span><em>→</em><span>Contrato OpenAPI</span><em>→</em><span>PR con Closes #N</span><em>→</em><span class="ok">CI en verde</span><em>→</em><span>Revisión y merge</span>
+    </div>
+  </section>
+
+  <!-- RUTA -->
+  <section id="ruta">
+    <div class="sh"><div><span class="k">04 · Ruta</span><h2>10 años, 6 equipos</h2></div></div>
+    <div class="path reveal">
+      <div class="step"><time>2016</time><b>CAPA y Grupo AGM</b><p>Mis primeros sistemas: expedientes clínicos y el área de sistemas de 3 sucursales.</p></div>
+      <div class="step"><time>2019</time><b>Capital y Fondeo</b><p>Líder técnico de 5 desarrolladores en una fintech.</p></div>
+      <div class="step"><time>2021</time><b>Betterware Connect</b><p>Back-end en Rails para un operador móvil.</p></div>
+      <div class="step"><time>2022</time><b>Grupo Panamotors</b><p>Referente técnico en un ERP automotriz de 3 sucursales.</p></div>
+      <div class="step"><time>2023</time><b>EnviaFlores</b><p>Migración del e-commerce de CakePHP a Laravel.</p></div>
+      <div class="step"><time>2026</time><b>Tech lead en formación</b><p>Migración de Atención a Clientes con agentes, y la plataforma POS.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <div id="contacto" class="contact reveal">
+    <div>
+      <span class="k">05 · Contacto</span>
+      <h2 style="margin-top:12px">¿Construimos algo que aguante su propio 14 de febrero?</h2>
+      <p>Busco un puesto Full Stack, Back-End o Tech Lead, de preferencia remoto (o en Toluca, Querétaro o CDMX). Con gusto te muestro el código de mis repos privados en una llamada.</p>
+    </div>
+    <div class="clinks">
+      <a href="mailto:ivan_me_2@hotmail.com"><span><small>Correo</small>ivan_me_2@hotmail.com</span><span>→</span></a>
+      <a href="https://www.linkedin.com/in/mexzziv/" target="_blank" rel="noopener"><span><small>LinkedIn</small>/in/mexzziv</span><span>↗</span></a>
+      <a href="https://github.com/mexzziv" target="_blank" rel="noopener"><span><small>GitHub</small>@mexzziv</span><span>↗</span></a>
     </div>
   </div>
-</section>
 
-<section id="trayectoria">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2>Trayectoria</h2></div>
-    <ol class="timeline">
-      <li><time>2026</time><div><h4>Plataforma POS SaaS y trading algorítmico</h4><p>Arquitectura multi-tenant, salida a mercado, seguridad y pruebas; sistemas de trading en tiempo real con Python.</p></div></li>
-      <li><time>2022 – 2025</time><div><h4>SaaS y APIs para clientes</h4><p>Tienda Fácil (POS en Rails), APIs en Rails y PHP, y proyectos en Laravel, CakePHP y Orchid desplegados con Docker.</p></div></li>
-      <li><time>2019</time><div><h4>Hackathon BBVA</h4><p>Desarrollo de smart contracts. También tiendas en línea con Rails y proyectos de desarrollo web.</p></div></li>
-      <li><time>2016 – 2017</time><div><h4>Encargado de sistemas</h4><p>Redes y equipos de varias sucursales, administración y migración del sistema de ventas, y capacitación del personal.</p></div></li>
-      <li><time>2015 – 2016</time><div><h4>Plataformas a la medida</h4><p>CAPA Atlacomulco (expedientes clínicos) y EPO 57 (control escolar, como servicio social).</p></div></li>
-      <li><time>2011 – 2014</time><div><h4>Ingeniería en Sistemas Computacionales</h4><p>Instituto Universitario del Estado de México.</p></div></li>
-    </ol>
+  <footer><span>© 2026 Iván Márquez</span><span>Hecho a mano · HTML, CSS y un poco de JS · los cubos también</span></footer>
+</main>
+
+<!-- CASOS -->
+<dialog id="d-pos" aria-labelledby="t-pos"><div class="dh"><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">Producto SaaS · 2026 · proyecto de equipo</span>
+  <h3 id="t-pos">Plataforma POS multi-tenant</h3>
+  <p class="sub">2,100+ commits en total; <b>1,400+ son míos</b>. Backend, pagos, seguridad, pruebas y CI.</p>
+  <div class="case">
+    <div><h4 class="c-o">Reto</h4><p>Muchos comercios en una sola plataforma. El dinero, el inventario y los datos de cada uno tienen que quedar aislados.</p></div>
+    <div><h4 class="c-b">Qué hice</h4><p>Pagos por comercio, facturación, reservas y la red de pruebas que demuestra el aislamiento.</p></div>
+    <div><h4 class="c-g">Resultado</h4><p>Ventas concurrentes del 37 % al 100 % de éxito, y cobros conectados en un solo paso.</p></div>
   </div>
-</section>
+  <ul>
+    <li><b>Condición de carrera en las órdenes:</b> con 30 cajas cobrando a la vez, solo el 37 % de las ventas terminaba bien. Con un contador atómico en PostgreSQL, la prueba con 50 cajas pasó al <b>100 %</b>, sin pérdida de datos (k6).</li>
+    <li><b>Mercado Pago por comercio:</b> conexión con un botón (OAuth), cobro con QR, terminal Point o liga de pago, webhooks, reembolsos y conciliación.</li>
+    <li><b>Negocio completo:</b> facturación CFDI con autofactura pública, crédito, cupones y campañas, órdenes de trabajo, reservas con anticipo y confirmación por WhatsApp, y pantalla para el cliente que funciona sin internet.</li>
+    <li><b>Analítica:</b> comparativo contra negocios similares por municipio (catálogo completo de INEGI) y proveedor de LLM intercambiable.</li>
+    <li><b>Calidad:</b> contratos OpenAPI en backend, app y panel; E2E con Playwright; runner de CI propio; pruebas negativas entre comercios.</li>
+  </ul>
+  <div class="chips"><span class="chip">Laravel</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">React Native / Expo</span><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Playwright</span><span class="chip">k6</span></div>
+  <p class="note">// Repositorio privado (CodeWave Innovations). Demo y recorrido del código en entrevista.</p>
+</div></dialog>
 
-<section>
-  <div class="wrap">
-    <div class="sec-head"><span class="num">05</span><h2>Código abierto</h2></div>
-    <div class="repos">
-      <a class="repo" href="https://github.com/mexzziv/SpaceInvaders" target="_blank" rel="noopener"><b>SpaceInvaders</b><p>Juego con Pygame, hecho para aprender Python.</p><small>Python</small></a>
-      <a class="repo" href="https://github.com/mexzziv/cf-tecnico" target="_blank" rel="noopener"><b>cf-tecnico</b><p>Prueba técnica resuelta en Ruby.</p><small>Ruby</small></a>
-      <a class="repo" href="https://github.com/mexzziv/pet" target="_blank" rel="noopener"><b>pet</b><p>API REST para gestión de mascotas.</p><small>PHP</small></a>
-      <a class="repo" href="https://github.com/mexzziv/red" target="_blank" rel="noopener"><b>red</b><p>Red social construida con Ruby on Rails.</p><small>Ruby</small></a>
-      <a class="repo" href="https://github.com/mexzziv/dotfiles" target="_blank" rel="noopener"><b>dotfiles</b><p>Mi configuración de entorno de desarrollo.</p><small>Shell</small></a>
-      <a class="repo" href="https://github.com/mexzziv?tab=repositories" target="_blank" rel="noopener"><b>Todos los repos →</b><p>Ver el resto de mis repositorios públicos en GitHub.</p><small>github.com/mexzziv</small></a>
-    </div>
+<dialog id="d-ef" aria-labelledby="t-ef"><div class="dh"><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">EnviaFlores · mayo 2023 – noviembre 2026</span>
+  <h3 id="t-ef">Un catálogo listo para San Valentín</h3>
+  <p class="sub">Desarrollador Back-End y Full Stack; tech lead en formación en mi último año.</p>
+  <div class="case">
+    <div><h4 class="c-o">Reto</h4><p>El sistema nuevo salió a producción el 14 de febrero de 2026, su día más pesado (de 100–200 a 1,000–1,200 pedidos), sin caché. El catálogo tardaba 2 s.</p></div>
+    <div><h4 class="c-b">Qué hice</h4><p>Eliminé consultas N+1 y armé un caché por capas: 5 minutos para lo que cambia mucho y hasta 30 días para lo estable.</p></div>
+    <div><h4 class="c-g">Resultado</h4><p>Respuesta promedio de menos de 1 s.</p></div>
   </div>
-</section>
+  <ul>
+    <li><b>Migración del e-commerce de CakePHP a Laravel</b> en un equipo de 5 desarrolladores back-end: búsqueda, precios, orden y filtrado por estado y ciudad, y productos que se activan por fecha y hora.</li>
+    <li><b>Atención a Clientes con agentes de IA:</b> lideré la migración de 3 módulos internos junto con un PM y el área usuaria, usando Claude Code. Las consultas de clientes y pedidos que tiraban producción quedaron en 1 a 5 s.</li>
+    <li><b>Chat con IA por WhatsApp</b> para ventas y atención automática, pruebas de carga con Locust y revisión de código.</li>
+  </ul>
+  <div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">CakePHP</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">AWS</span><span class="chip">Claude Code</span><span class="chip">Scrum</span></div>
+</div></dialog>
 
-<section id="contacto" class="contact">
-  <div class="wrap">
-    <h2>¿Tienes un proyecto en mente?</h2>
-    <p>Estoy abierto a colaboraciones, proyectos freelance y oportunidades full-time.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/mexzziv" target="_blank" rel="noopener">Escríbeme en GitHub</a>
-    </div>
+<dialog id="d-studio" aria-labelledby="t-studio"><div class="dh"><div class="cover"><img src="assets/titanic_2.jpg" alt=""></div><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">Laboratorio · 2026 · proyecto de equipo</span>
+  <h3 id="t-studio">Estudio de documentales 3D</h3>
+  <p class="sub">Motor que convierte un guion en un documental animado en 3D para el canal PlaticandoLA. Mi parte es el motor documental.</p>
+  <div class="case">
+    <div><h4 class="c-o">Reto</h4><p>Que cada video se vea propio: sin barcos modernos en 1912, sin mapas inventados y sin tomas vacías.</p></div>
+    <div><h4 class="c-b">Qué hice</h4><p>Un guion técnico que manda (escenas, planos, cámara, sonido) y un motor en Blender que lo ejecuta.</p></div>
+    <div><h4 class="c-g">Resultado</h4><p>6 documentales renderizados de 10 a 12 minutos, con sus shorts y miniaturas.</p></div>
   </div>
-</section>
+  <ul>
+    <li><b>Ficha de época:</b> bloquea modelos anacrónicos y adapta vestuario, interiores y ciudades al año de la historia.</li>
+    <li><b>Mapas con geografía real:</b> costas de Natural Earth y 10,000 lugares con coordenadas. Si no encuentra un lugar, avisa en lugar de inventarlo.</li>
+    <li><b>Catálogo de 2,812 modelos</b> convertidos a cubos, para que todo combine con el estilo voxel.</li>
+    <li><b>Revisión automática de tomas</b> antes del render (cuadros vacíos, cámara tapada, objetos sin modelo) y subtítulos, corrección de color y mezcla de audio al final.</li>
+    <li><b>6 skills de Claude Code:</b> guion con datos verificados, revisión del storyboard, revisión previa al render, miniaturas, pulido de modelos y paquete de publicación.</li>
+  </ul>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Blender</span><span class="chip">Node.js</span><span class="chip">Whisper</span><span class="chip">FFmpeg</span><span class="chip">Claude Code</span></div>
+</div></dialog>
 
-<footer>
-  <div class="wrap">© 2026 Iván Márquez · hecho a mano, sin frameworks</div>
-</footer>
+<dialog id="d-bot" aria-labelledby="t-bot"><div class="dh"><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">Laboratorio · 2026 · autor principal (120 commits)</span>
+  <h3 id="t-bot">Bot de trading para Polymarket</h3>
+  <p class="sub">Mercados de predicción de 5 minutos: “¿BTC cerrará arriba de cierto precio?”.</p>
+  <div class="case">
+    <div><h4 class="c-o">Reto</h4><p>Decidir en segundos con datos ruidosos y salir a tiempo cuando BTC se voltea.</p></div>
+    <div><h4 class="c-b">Qué hice</h4><p>Momentum en 3 marcos de tiempo (1, 3 y 15 min) con datos de Binance, y un algoritmo genético que reajusta parámetros en caliente.</p></div>
+    <div><h4 class="c-g">Resultado</h4><p>71 % de acierto en 31 operaciones durante 53.7 h y 644 ciclos. Es una muestra chica y lo documento así.</p></div>
+  </div>
+  <ul>
+    <li><b>Arquitectura hexagonal:</b> la estrategia y el riesgo no conocen el exchange; backtest, paper y live comparten la misma lógica.</li>
+    <li><b>Red neuronal de 16 variables</b> para mercados de clima, con toma de ganancias y stop loss revisados cada 60 s.</li>
+    <li><b>Dashboard en tiempo real</b> con FastAPI y WebSocket: velas de BTC, historial persistente y comparación A/B entre estrategias.</li>
+    <li><b>Seguridad operativa:</b> bloqueo de instancia única y el modo real solo arranca con credenciales completas. Escribí un reporte técnico de la estrategia.</li>
+  </ul>
+  <div class="chips"><span class="chip">Python</span><span class="chip">asyncio</span><span class="chip">WebSockets</span><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">pytest</span></div>
+</div></dialog>
 
+<dialog id="d-pulso" aria-labelledby="t-pulso"><div class="dh"><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">Laboratorio · en curso desde diciembre 2026</span>
+  <h3 id="t-pulso">Pulso MX</h3>
+  <p class="sub">Laboratorio de datos públicos de México. Es también mi puente del back-end al análisis de datos.</p>
+  <div class="case">
+    <div><h4 class="c-o">Reto</h4><p>Analizar microdatos de INEGI sin gastar tokens en lo que una computadora resuelve sola.</p></div>
+    <div><h4 class="c-b">Qué hice</h4><p>Servidor MCP propio sobre DuckDB y una CLI; Claude solo orquesta.</p></div>
+    <div><h4 class="c-g">Siguiente</h4><p>Primer análisis: la brecha digital en México de 2020 a 2025, con tablero, reporte y video.</p></div>
+  </div>
+  <ul>
+    <li><b>Enrutamiento por costo:</b> el agente analista usa Sonnet; ingesta, verificación y documentación usan Haiku.</li>
+    <li><b>Fuentes:</b> INEGI (microdatos de la Encuesta Intercensal 2025) y la API de datos.gob.mx, con licencia CC BY 4.0.</li>
+  </ul>
+  <div class="chips"><span class="chip">Python</span><span class="chip">DuckDB</span><span class="chip">MCP</span><span class="chip">Claude Code</span></div>
+</div></dialog>
+
+<dialog id="d-voz" aria-labelledby="t-voz"><div class="dh"><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">Laboratorio · en curso</span>
+  <h3 id="t-voz">Clonación de voz</h3>
+  <p class="sub">Para automatizar un podcast con voces reales y con el consentimiento de cada persona.</p>
+  <div class="case">
+    <div><h4 class="c-o">Reto</h4><p>Un modelo base en español que no suena mexicano.</p></div>
+    <div><h4 class="c-b">Qué hice</h4><p>Afiné F5-TTS en 2 etapas: acento mexicano (8,559 pasos con CIEMPIESS) y luego mi propia voz.</p></div>
+    <div><h4 class="c-g">Estado</h4><p>Funciona de punta a punta; la calidad aún no es la que quiero. Falta grabar con mejor micrófono.</p></div>
+  </div>
+  <ul>
+    <li><b>Pipeline:</b> normaliza el texto, genera 3 tomas por párrafo, Whisper elige la mejor, limpia la voz y masteriza a −16 LUFS.</li>
+    <li><b>Lección:</b> el micrófono de unos audífonos Bluetooth graba a ~3 kHz y arruina el dataset; el audio de entrada pesa tanto como el modelo.</li>
+  </ul>
+  <div class="chips"><span class="chip">Python</span><span class="chip">F5-TTS</span><span class="chip">Whisper</span><span class="chip">CUDA</span></div>
+</div></dialog>
+
+<dialog id="d-bw" aria-labelledby="t-bw"><div class="dh"><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">Betterware Connect · mayo 2021 – marzo 2022</span>
+  <h3 id="t-bw">Un operador móvil sobre Rails</h3>
+  <p class="sub">Desarrollador Back-End. Microsistemas en Ruby on Rails que se comunican por APIs JSON.</p>
+  <ul>
+    <li><b>Integración con Altan Redes:</b> altas con número nuevo o portado, activación de planes, recargas, cobertura y consumo de datos.</li>
+    <li><b>Escala:</b> unos 100 clientes nuevos al día y cerca de 10,000 usuarios activos.</li>
+    <li><b>Calidad:</b> 85–90 % de cobertura con RSpec y FactoryBot en modelos, controladores, jobs y policies.</li>
+    <li><b>Otros microsistemas:</b> ERP, conexión con Betterware y envío de información a buró de crédito.</li>
+  </ul>
+  <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">RSpec</span><span class="chip">FactoryBot</span><span class="chip">Openpay</span><span class="chip">AWS</span><span class="chip">GitLab</span></div>
+</div></dialog>
+
+<dialog id="d-cyf" aria-labelledby="t-cyf"><div class="dh"><button class="x" aria-label="Cerrar">✕</button></div><div class="db">
+  <span class="k">Capital y Fondeo · julio 2019 – abril 2021</span>
+  <h3 id="t-cyf">Una fintech desde cero, con un equipo de 5</h3>
+  <p class="sub">Líder técnico de 5 desarrolladores junior, con Scrum y Jira.</p>
+  <ul>
+    <li><b>De PHP puro a Laravel</b>, con un rediseño de la base de datos.</li>
+    <li><b>Pólizas de gastos funerarios:</b> levanté los requerimientos y automaticé su gestión.</li>
+    <li><b>Autollenado con la CURP:</b> el sistema trae nombre, edad y otros datos; el cliente ya no los captura.</li>
+    <li><b>Pagos</b> con Stripe, Mercado Pago, Openpay y BBVA, para clientes que pagan en efectivo, con transferencia o en línea. <b>Verificación en 2 pasos</b> y primer contacto por WhatsApp con Twilio, MessageBird y Vonage.</li>
+    <li>Bases de la plataforma de una financiera nueva, desde cero.</li>
+  </ul>
+  <div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Stripe</span><span class="chip">Openpay</span><span class="chip">Twilio</span><span class="chip">Jira</span></div>
+</div></dialog>
+
+<dialog id="lightbox" class="lb"><button class="x" aria-label="Cerrar">✕</button><img alt="" src="assets/titanic_2.jpg"><p></p></dialog>
+
+<script>
+// velas y onda (decorado de las portadas)
+(function(){
+  const c=document.getElementById('candles');let x=40,p=250,s='';let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<18;i++){const o=p,cl=p+(r()-.62)*46,hi=Math.min(o,cl)-r()*22,lo=Math.max(o,cl)+r()*22,up=cl<o,col=up?'#3FD07A':'#FF6B5B';
+    s+=`<line x1="${x+8}" x2="${x+8}" y1="${hi}" y2="${lo}" stroke="${col}" stroke-width="2"/><rect x="${x}" y="${Math.min(o,cl)}" width="16" height="${Math.max(3,Math.abs(cl-o))}" rx="2" fill="${col}"/>`;x+=31;p=Math.max(70,Math.min(330,cl));}
+  c.innerHTML=s;
+  const w=document.getElementById('wave');let v='';for(let i=0;i<88;i++){const hh=8+Math.abs(Math.sin(i*.37)*Math.cos(i*.11))*110+((i*37)%19);v+=`<rect x="${40+i*6.4}" y="${160-hh/2}" width="3.6" height="${hh}" rx="1.8" fill="${i>34&&i<54?'#3FD07A':'#7A5A99'}"/>`}w.innerHTML=v;
+})();
+// filtros
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));
+}));
+// casos: copian la portada de la tarjeta si no tienen una propia
+document.querySelectorAll('[data-open]').forEach(card=>card.addEventListener('click',()=>{
+  const d=document.getElementById(card.dataset.open),dh=d.querySelector('.dh');
+  if(!dh.querySelector('.cover')){const cv=card.querySelector('.cover');if(cv){const k=cv.cloneNode(true);k.querySelector('.tag')?.remove();dh.prepend(k);}}
+  d.showModal();
+}));
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('.x').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+});
+// galería
+const lb=document.getElementById('lightbox');
+document.querySelectorAll('.shot').forEach(s=>s.addEventListener('click',()=>{const i=s.querySelector('img');lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.querySelector('p').textContent=s.querySelector('figcaption').textContent;lb.showModal()}));
+// aparición y barra
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+</script>
 </body>
 </html>
